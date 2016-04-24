@@ -12,7 +12,7 @@ As soon as you execute PipelineDog, you are greeted be a welcome screen where yo
 [[https://github.com/zhouanbo/pipelinedog/blob/gh-pages/p1.png|alt=p1]]
 
 After selecting a work directory for the app, an input list will be created inside the folder
-If you chose to create a new project, a typcial empty project screen in the map mode will be shown:
+If you chose to create a new project, a typcial empty project screen will be shown:
 
 [[https://github.com/zhouanbo/pipelinedog/blob/gh-pages/p2.png|alt=p2]]
  
