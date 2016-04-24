@@ -28,7 +28,7 @@ The "Header panel" lists actions to perform project-wise.
 
 - ***Create, Open or save project***: Click "New" button (or CmdOrCtrl+N) to create a new project. Click "Open" button (or CmdOrCtrl+O) to open a new project. Click the "Save" button  (or CmdOrCtrl+S) to save the project.
 - ***Import File***: Click "Import File" button to choose the files to import to the "File panel".
-- ***Switch modes***: Click the "Map / Code" button to switch back and forth.
+- ***Switch modes***: Click the "Map / Code" button to switch back and forth "Map mode" and "Code mode".
 - ***Parse all tools***: Click the "Parse All" button to parse all the tools. This will report any syntax error if unsuccessful, or create output lists for each of tools if successful.
 - ***Export command***: Click the "Export" button in the header panel to export the final parsed pipeline command to a BASH file.
 - ***Run command***: Click the "Run" button in the header panel to open a new window and directly run the final parsed pipeline command inside.
