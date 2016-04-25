@@ -14,27 +14,27 @@ INPUT.list.txt:
 
 ```json
 {
-	"name": "bam2sam",
-	"description": "convert bam files to sam files",
-	"invoke": "samtools view",
-	"inputlists": [
+  "name": "bam2sam",
+  "description": "convert bam files to sam files",
+  "invoke": "samtools view",
+  "inputlists": [
     "INPUT.list.txt"
     ],
-	"options": [
+  "options": [
     "-h", 
     "{INPUT}", 
     "{OUTPUT}"
     ],
-	"input_option": {
+  "input_option": {
     "base": "-",
     "arrangement": "'l'"
     },
-	"output_option": {
+  "output_option": {
     "base": "1",
     "extension": "SUF'.sam'",
     "arrangement": "'l'"
     },
-	"output_files": {
+  "output_files": {
     "base": "1",
     "extension": "SUF'.sam'",
     "arrangement": "'a'"
