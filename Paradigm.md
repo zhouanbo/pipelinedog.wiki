@@ -1,7 +1,3 @@
-## Overview
-
-This is the documentation of PipelineDog, a tool that helps you better construct and maintain your scientific pipelines.
-
 ## Concepts
 
 ***Inputlist***
