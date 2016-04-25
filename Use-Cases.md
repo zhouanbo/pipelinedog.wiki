@@ -1,4 +1,4 @@
-***Case 1: bam to sam***
+##Case 1: bam to sam
 
 **Inputlist**
 
@@ -60,7 +60,7 @@ bam2sam.list.txt:
 /home/bam2sam/test3.sam
 ```
 
-***Case 2: Cuffdiff***
+##Case 2: Cuffdiff
 
 **Flielist**
 
