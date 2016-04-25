@@ -7,7 +7,7 @@ To download the lastest release of PipelineDog for you operating system, go to h
 
 > In the "examples" folder in the github repository or in the later part of this doc you can find examples of a few pipelines to help you get started.
 
-As soon as you execute PipelineDog, you are greeted be a welcome screen where you can click either "New Project" to create a new pipeline project, or "Open Project" to open an existing pipeline project. The app need a work directory to create sub-folders and file lists. Therefore, a folder selection dialog will pop-out if you choose to create a new project.
+As soon as you execute PipelineDog, you will be greeted by a welcome screen where you can click either "New Project" to create a new pipeline project, or "Open Project" to open an existing pipeline project. The app need a work directory to create sub-folders and file lists. Therefore, a folder selection dialog will pop-out if you choose to create a new project.
 
 [[https://github.com/zhouanbo/pipelinedog/blob/gh-pages/p1.png|alt=p1]]
 
@@ -55,7 +55,7 @@ You are in "Map Mode" therefore is shown the "Map panel" by default when you fir
 - ***Delete Step***: You can select a step by single click it once, and selected step will turn black. You can then delete it by clicking the red "Delete" button on the top right cornor of the panel. Or unselect the step by click it once more.
 - ***Edit Step***: To edit a step, you need to enter "Tool Mode" from the current "Map Mode". You can do this by either by double click a tool node in the "Map panel" or single click a tool tab in the "Tool panel".
 
-**Tool Panel**
+**Code Panel**
 
 By double clicking a tool node or single clicking a tool tab, you can enter the "Tool Mode". The tool panel has a profile section and a code section:
 
