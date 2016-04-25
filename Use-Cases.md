@@ -1,5 +1,3 @@
-## Use Cases
-
 ***Case 1: bam to sam***
 
 **Inputlist**
