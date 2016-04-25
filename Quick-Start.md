@@ -72,9 +72,33 @@ By double clicking a tool node or single clicking a tool tab, you can enter the 
 A typical workflow of using PipelineDog to create a pipeline looks like this:
 
 1. Create a new project and choose a work folder.
-2. Double click the default tool node to enter the "Tool mode". 
+
+2. Double click the root tool node to enter the new tool's "Tool mode".
+ 
+[[https://github.com/zhouanbo/pipelinedog/blob/gh-pages/w1.png|alt=w1]]
+
 3. Define the tool in the code editor.
 
+[[https://github.com/zhouanbo/pipelinedog/blob/gh-pages/w2.png|alt=w2]]
 
+4. Click the "eye" icon to the left of the "INPUT.list.txt" file in the "File panel" to open and edit the initial inputs.
 
+[[https://github.com/zhouanbo/pipelinedog/blob/gh-pages/w3.png|alt=w3]]
 
+[[https://github.com/zhouanbo/pipelinedog/blob/gh-pages/w4.png|alt=w4]]
+
+5. Click either the "Parse" button within the "Tool panel" to check syntax, parse current tool and generate it's output list file for the next step to use.
+
+6. After parsing the tool, you can see a new output list is generated for the parsed tool.
+
+[[https://github.com/zhouanbo/pipelinedog/blob/gh-pages/w5.png|alt=w5]]
+
+7. Click "Map / Tool" button in the "Header panel" to switch back to "Map mode".
+
+8. Click the arrow pointing downwards next to the root tool node to create a tool at a lower hierarchy.
+
+[[https://github.com/zhouanbo/pipelinedog/blob/gh-pages/w6.png|alt=w6]]
+
+9. Double click the new tool and define it using the output file list from the last tool.
+
+10. You can do this over and over again until the entire pipeline is built.
