@@ -29,7 +29,7 @@ INPUT.list.txt:
     ],
 	"input_option": {
     "base": "-",
-    "arrangement": "'l'",
+    "arrangement": "'l'"
     },
 	"output_option": {
     "base": "1",
