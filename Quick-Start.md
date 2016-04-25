@@ -1,4 +1,3 @@
-## Quick start
 To download the lastest release of PipelineDog for you operating system, go to http://pipeline.dog and click respective buttons.
 
 **OSX**: For mac users, the folder downloaded should be automatically unzipped. Move the "PipelineDog.app" executable to your "Application" folder, and we are good to go.
