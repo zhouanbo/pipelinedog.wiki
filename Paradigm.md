@@ -83,27 +83,27 @@ A pipeline step is defined by a JSON object. Taking advantage of the JSON format
 **Long format:**
 ```json
 {
-	"name": "bam2sam",
-	"description": "convert bam files to sam files",
-	"invoke": "samtools view",
-	"inputlists": [
+  "name": "bam2sam",
+  "description": "convert bam files to sam files",
+  "invoke": "samtools view",
+  "inputlists": [
     "INPUT.list.txt"
     ],
-	"options": [
+  "options": [
     "-h", 
     "{INPUT}", 
     "{OUTPUT}"
     ],
-	"input_option": {
+  "input_option": {
     "base": "-",
     "arrangement": "'l'",
     },
-	"output_option": {
+  "output_option": {
     "base": "1",
     "extension": "SUF'.sam'",
     "arrangement": "'l'"
     },
-	"output_files": {
+  "output_files": {
     "base": "1",
     "extension": "SUF'.sam'",
     "arrangement": "'a'"
@@ -114,20 +114,20 @@ A pipeline step is defined by a JSON object. Taking advantage of the JSON format
 **Short format:**
 ```json
 {
-	"name": "bam2sam",
-	"description": "convert bam files to sam files",
-	"invoke": "samtools view",
-	"inputlists": [
+  "name": "bam2sam",
+  "description": "convert bam files to sam files",
+  "invoke": "samtools view",
+  "inputlists": [
     "INPUT.list.txt"
     ],
-	"options": [
+  "options": [
     "-h", 
     "{INPUT}", 
     "{OUTPUT}"
     ],
-	"input_option": "{-B|'l'A}",
-	"output_option": "{1B|SUF'.sam'E|'l'A}",
-	"output_files": "{1B|SUF'.sam'E|'a'A}"
+  "input_option": "{-B|'l'A}",
+  "output_option": "{1B|SUF'.sam'E|'l'A}",
+  "output_files": "{1B|SUF'.sam'E|'a'A}"
 }
 ```
 
