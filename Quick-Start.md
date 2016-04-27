@@ -86,7 +86,7 @@ A typical workflow of using PipelineDog to create a pipeline looks like this:
 
 [[https://github.com/zhouanbo/pipelinedog/blob/gh-pages/w4.png|alt=w4]]
 
-- Click either the "Parse" button within the "Tool panel" to check syntax, parse current tool and generate it's output list file for the next step to use.
+- Click the "Parse" button within the "Tool panel" to check syntax, parse current tool and generate it's output list file for the next step to use.
 
 - After parsing the tool, you can see a new output list is generated for the parsed tool.
 
