@@ -94,11 +94,11 @@ A pipeline step is defined by a JSON object. Taking advantage of the JSON format
     "{INPUT}", 
     "{OUTPUT}"
     ],
-  "input_option": {
+  "input_expr": {
     "base": "-",
     "arrangement": "'l'",
     },
-  "output_option": {
+  "output_expr": {
     "base": "1",
     "extension": "SUF'.sam'",
     "arrangement": "'l'"
@@ -125,8 +125,8 @@ A pipeline step is defined by a JSON object. Taking advantage of the JSON format
     "{INPUT}", 
     "{OUTPUT}"
     ],
-  "input_option": "{-B|'l'A}",
-  "output_option": "{1B|SUF'.sam'E|'l'A}",
+  "input_expr": "{-B|'l'A}",
+  "output_expr": "{1B|SUF'.sam'E|'l'A}",
   "output_files": "{1B|SUF'.sam'E|'a'A}"
 }
 ```
@@ -143,15 +143,15 @@ The properties of the object are defined as following:
 
 **options**: An array of strings that correspond to each of the static input that is normally used in the pipeline step. The places you wish to be replaced by a LEASH expression should each be marked by uppercase keywords wrapped by curly brackets. For example: {INPUT}, {OUTPUT}, {LABEL} or {LOG}.
 
-**[keyword]_option**: A series of options that defined by LEASH expressions. The naming of these options should follow the convention of a lowercase keyword_option, so that the outcome of the expression will replace the uppercase {KEYWORD} marks in the previous *options*. If multiple LEASH expression need to be used in a single option, using the short format is necessary. Some suggested keyword options are listed below:
+**[keyword]_expr**: A series of properties that defined by LEASH expressions. The naming of these properties should follow the convention of a lowercase keyword_expr, so that the outcome of the expression will replace the uppercase {KEYWORD} marks in the previous *options* property. If multiple LEASH expression need to be used in a single [keyword]_expr, using the short format is necessary. Some suggested keyword options are listed below:
 
-- *input_option*: specify the dynamic input of the pipeline step. 
+- *input_expr*: specify the dynamic input of the pipeline step. 
 
-- *output_option*: specify the output of the pipeline step.
+- *output_expr*: specify the output of the pipeline step.
 
-- *label_option*: specify labels of experimental conditions that some tools may require.
+- *label_expr*: specify labels of experimental conditions that some tools may require.
 
-- *log_option*: specify the path of logs.
+- *log_expr*: specify the path of logs.
 
 **output_files**: An array containing the actual file output of the pipeline step. LEASH expression can be used as a string in the array with the LEASH 'a'A *Arrangement*, it will later be converted into multiple parsed files. If both dynamic outputs and static outputs need to be specified, a short format is necessary since long format (specifying the output files as an LEASH object) will block you from specifying other static file paths.
 
