@@ -143,7 +143,7 @@ The properties of the object are defined as following:
 
 **options**: An array of strings that correspond to each of the static input that is normally used in the pipeline step. The places you wish to be replaced by a LEASH expression should each be marked by uppercase keywords wrapped by curly brackets. For example: {INPUT}, {OUTPUT}, {LABEL} or {LOG}.
 
-**[keyword]_expr**: A series of properties that defined by LEASH expressions. The naming of these properties should follow the convention of a lowercase keyword_expr, so that the outcome of the expression will replace the uppercase {KEYWORD} marks in the previous *options* property. If multiple LEASH expression need to be used in a single [keyword]_expr, using the short format is necessary. Some suggested keyword options are listed below:
+**[keyword]_expr**: A series of properties that defined by LEASH expressions. The naming of these properties should follow the convention of being a lowercase keyword_expr, so that the outcome of the expression will replace the uppercase {KEYWORD} marks in the previous *options* property. If multiple LEASH expression need to be used in a single [keyword]_expr, using the short format is necessary. Some suggested keyword options are listed below:
 
 - *input_expr*: specify the dynamic input of the pipeline step. 
 
