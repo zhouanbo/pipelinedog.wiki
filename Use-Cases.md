@@ -25,11 +25,11 @@ INPUT.list.txt:
     "{INPUT}", 
     "{OUTPUT}"
     ],
-  "input_option": {
+  "input_expr": {
     "base": "-",
     "arrangement": "'l'"
     },
-  "output_option": {
+  "output_expr": {
     "base": "1",
     "extension": "SUF'.sam'",
     "arrangement": "'l'"
@@ -99,9 +99,9 @@ INPUT.list.txt:
     "/mnt/input/statics/mm9/mm9_genes_archive_2014.gtf",
     "{INPUT}"
     ],
-  "input_option": "{/Control/L|'c'A} {/Cdx2ko/L|'c'A} {/BrafHet/L|'c'A} {/Cdx2Braf/L|'c'A} {/SmadBraf/L|'c'A}",
-  "output_option": "-o /mnt/working/cuffidff",
-  "label_option": "-L {1,4,6,10L|1B|'c'A}",
+  "input_expr": "{/Control/L|'c'A} {/Cdx2ko/L|'c'A} {/BrafHet/L|'c'A} {/Cdx2Braf/L|'c'A} {/SmadBraf/L|'c'A}",
+  "output_expr": "-o /mnt/working/cuffidff",
+  "label_expr": "-L {1,4,6,10L|1B|'c'A}",
   "output_files": [
     "/mnt/working/cuffdiff/gene_exp.diff"
     ]
