@@ -155,7 +155,7 @@ The properties of the object are defined as following:
 
 **output_files**: An array containing the actual file output of the pipeline step. LEASH expression can be used as a string in the array with the LEASH 'a'A *Arrangement*, it will later be converted into multiple parsed files. If both dynamic outputs and static outputs need to be specified, a short format is necessary since long format (specifying the output files as an LEASH object) will block you from specifying other static file paths.
 
->Notice the difference between *output_files* and suggested *output_option*: *output_option* is required by the pipeline step and supplied to it directly; *output_option*, however, is required by PipelineDog and used to generate the *Inputlist* for the next pipeline step.
+>Notice the difference between *output_files* and suggested *output_expr*: *output_expr* is a LEASH expression that replace {OUTPUT} tag in options; *output_files*, however, is required by PipelineDog to generate the *Inputlist* for the next pipeline step.
 
 ***Direct Pipe***
 
