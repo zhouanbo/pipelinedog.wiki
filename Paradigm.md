@@ -26,7 +26,7 @@ The components that used to assemble a *LEASH* expression, including:
 
 ***Segments***
 
-An *LEASH* expression typically consists of 5 segments. All of them are optional but at least one should be present for the app the recognize the expression. Correct ordering is also required. The 5 segments are: :
+An *LEASH* expression typically consists of 5 segments. All of them are optional but at least one should be present for the app the recognize the expression. Correct ordering is also required. The 5 segments are:
 
 1. **File Selection**: 
 the first segment of the expression, specifying which Inputlist the expression should execute upon. This step is a *range* pipes the *Inputlists* to the next segment. If this segment is omitted, the default value '-' is used.
