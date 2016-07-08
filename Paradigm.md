@@ -37,7 +37,7 @@ a *Range* selecting what lines of inputs to be used in the Inputlist specified i
 3. **Base Selection**: 
 a *Range* trimming inputs from the result of *Line Selection*. This step pipes an array of trimmed inputs to the next segment. If this segment is omitted, a default value 'P-' is used.
   - Starting with or without a character 'P' to indicate to include the entire file path or just the file names in the input.
-  - Following that, a *Range* ending with the character 'B' is used to specify which (from right to left) base (parts of the file name separated by dots) of the file name to keep. For example, given the file name 'NA12877.sort.rmdup.chr20.bam', a *Reconstruction* segment of '2-4B' would return 'sort.rmdup.chr20'.
+  - Following that, a *Range* ending with the character 'B' is used to specify which (from left to right) base (parts of the file name separated by dots) of the file name to keep. For example, given the file name 'NA12877.sort.rmdup.chr20.bam', a *Base Selection* segment of '2-4B' would return 'sort.rmdup.chr20'.
 
 4. **Extension**
 a segment that extends file paths from the *subtraction*. This step pipes an array of extended inputs to the next segment.
