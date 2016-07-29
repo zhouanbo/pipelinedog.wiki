@@ -1,5 +1,3 @@
-## Concepts
-
 ***Inputlist***
 
 A list of inputs with each input per line. This is the input of the entire pipeline, as well as the input of each pipeline step, and it's also what the LEASH expression is executed upon. Initially there's a default INPUT.list.txt as a input of the entire pipeline. *Inputlists* are the basic units of pipeline step communication, and the major behaviors of PipelineDog are about parsing, processing and generating *Inputlists*.
