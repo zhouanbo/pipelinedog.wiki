@@ -1,133 +1,105 @@
-##Case 1: bam to sam
+##Example 1: Create three files, rename them, and merge them into one file.
 
-**Inputlist**
+- Remove Default List
 
-INPUT.list.txt:
-
+- Create List "file names":
 ```
-/home/bam2sam/test1.bam
-/home/bam2sam/test2.bam
-/home/bam2sam/test3.bam
-```
-
-**Tool definition**
-
-```json
-{
-  "name": "bam2sam",
-  "description": "convert bam files to sam files",
-  "invoke": "samtools view",
-  "inputlists": [
-    "INPUT.list.txt"
-    ],
-  "options": [
-    "-h", 
-    "{INPUT}", 
-    "{OUTPUT}"
-    ],
-  "input_expr": {
-    "base": "-",
-    "arrangement": "'l'"
-    },
-  "output_expr": {
-    "base": "1",
-    "extension": "SUF'.sam'",
-    "arrangement": "'l'"
-    },
-  "output_files": {
-    "base": "1",
-    "extension": "SUF'.sam'",
-    "arrangement": "'a'"
-    }
-}
+f1.txt
+f2.txt
+f3.txt
 ```
 
-**Command Generated**
-
-```bash
-samtools view -h test1.bam test1.sam
-samtools view -h test2.bam test2.sam
-samtools view -h test3.bam test3.sam
+- Create List "file contents":
+```
+file content1
+file content2
+file content3
 ```
 
-**Output Inputlist**
-
-bam2sam.list.txt:
-
+- Create Step:
 ```
-/home/bam2sam/test1.sam
-/home/bam2sam/test2.sam
-/home/bam2sam/test3.sam
-```
-
-##Case 2: Cuffdiff
-
-**Flielist**
-
-INPUT.list.txt:
-
-```
-/home/cuffquant/ControlCr.rep1.cxb
-/home/cuffquant/ControlCr.rep2.cxb
-/home/cuffquant/ControlCr.rep3.cxb
-/home/cuffquant/Cdx2koCr.rep1.cxb
-/home/cuffquant/Cdx2koCr.rep2.cxb
-/home/cuffquant/BrafHetCr.rep1.cxb
-/home/cuffquant/BrafHetCr.rep2.cxb
-/home/cuffquant/Cdx2BrafCr.rep1.cxb
-/home/cuffquant/Cdx2BrafCr.rep2.cxb
-/home/cuffquant/SmadBrafCr.rep1.cxb
+1-1:
+  name: Create files
+  in: 
+    - $file_names
+    - $file_contents
+  run: echo '~content' > ~files
+  ~content:
+    file: 2
+  ~files:
+    file: 1
+  out: ~files
 ```
 
-**Tool Definition**
-
-```json
-{
-  "name": "Cuffdiff",
-  "description": "Summerize gene expression difference",
-  "invoke": "cuffdiff",
-  "inputlists": [
-    "INPUT.list.txt"
-    ],
-  "options": [
-    "{OUTPUT}",
-    "{LABEL}",
-    "--multi-read-correct",
-    "-p 16",
-    "--verbose",
-    "--dispersion-method bind",
-    "/mnt/input/statics/mm9/mm9_genes_archive_2014.gtf",
-    "{INPUT}"
-    ],
-  "input_expr": "{/Control/L|'c'A} {/Cdx2ko/L|'c'A} {/BrafHet/L|'c'A} {/Cdx2Braf/L|'c'A} {/SmadBraf/L|'c'A}",
-  "output_expr": "-o /mnt/working/cuffidff",
-  "label_expr": "-L {1,4,6,10L|1B|'c'A}",
-  "output_files": [
-    "/mnt/working/cuffdiff/gene_exp.diff"
-    ]
-}
+- Create Step:
 ```
-**Command Generated**
-
-```bash
-cuffdiff -o /mnt/working/cuffidff \
-  -L ControlCr,Cdx2koCr,BrafHetCr,Cdx2BrafCr,SmadBrafCr \
-  --multi-read-correct \
-  -p 16 \
-  --verbose 
-  --dispersion-method bind \
-  /mnt/input/statics/mm9/mm9_genes_archive_2014.gtf \
-  /home/cuffquant/ControlCr.rep1.cxb,/home/cuffquant/ControlCr.rep2.cxb,/home/cuffquant/ControlCr.rep3.cxb \
-  /home/cuffquant/Cdx2koCr.rep1.cxb,/home/cuffquant/Cdx2koCr.rep2.cxb \
-  /home/cuffquant/BrafHetCr.rep1.cxb,/home/cuffquant/BrafHetCr.rep2.cxb \
-  /home/cuffquant/Cdx2BrafCr.rep1.cxb,/home/cuffquant/Cdx2BrafCr.rep2.cxb \
-  /home/cuffquant/SmadBrafCr.rep1.cxb&
+2-1:
+  name: Change names
+  in: $1-1.out
+  run: mv ~oldFiles ~newFiles
+  ~oldFiles: {}
+  ~newFiles: 
+    mods: $FILENAME_NOEXT_new.txt
+  out: ~newFiles
 ```
 
-**Output Inputlist**
-
-cuffdiff.list.txt:
-
+- Create Step:
 ```
-/mnt/working/march2016/RNA/cuffdiff/result/gene_exp.diff
+3-1:
+  name: Combine files
+  in: $2-1.out
+  run: cat ~allFiles > combinedFile.txt
+  ~allFiles:
+    line: -:0
+```
+
+##Example 2: Adjust the step to follow the best practice.
+
+- Go to "Global Variables" and modify the content to be:
+```
+create:
+  step: 1-1
+  in: 
+    - $file_names
+    - $file_contents
+  command: echo
+  
+change:
+  step: 2-1
+  in: $1-1.out
+  command: mv
+  
+combine:
+  step: 3-1
+  in: $2-1.out
+  command: cat
+```
+
+- Modify each step to reflect the changed variables:
+```
+$create.step:
+  name: Create files
+  in: $create.in
+  run: $create.command '~content' > ~files
+  ~content:
+    file: 2
+  ~files:
+    file: 1
+  out: ~files
+
+$change.step:
+  name: Change names
+  in: $change.in
+  run: $change.command ~oldFiles ~newFiles
+  ~oldFiles: {}
+  ~newFiles: 
+    mods: $FILENAME_NOEXT_new.txt
+  out: ~newFiles
+
+$combine.step:
+  name: Combine files
+  in: $combine.in
+  run: $combine.command ~allFiles > combinedFile.txt
+  ~allFiles:
+    line: -:0
 ```
