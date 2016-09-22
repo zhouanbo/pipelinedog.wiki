@@ -17,7 +17,7 @@ file content3
 ```
 
 - Create Step 1:
-```
+```yaml
 1-1:
   name: Create files
   in: 
@@ -32,7 +32,7 @@ file content3
 ```
 
 - Create Step 2:
-```
+```yaml
 2-1:
   name: Change names
   in: $1-1.out
@@ -44,7 +44,7 @@ file content3
 ```
 
 - Create Step 3:
-```
+```yaml
 3-1:
   name: Combine files
   in: $2-1.out
@@ -60,7 +60,7 @@ file content3
 ##Example 2: Adjust Example 1 to follow the best practice.
 
 - Go to "Global Variables" and modify the content:
-```
+```yaml
 create:
   step: 1-1
   in: 
@@ -82,7 +82,7 @@ combine:
 - Modify each step to reflect the changed variables:
 
 *Step 1*
-```
+```yaml
 $create.step:
   name: Create files
   in: $create.in
@@ -94,7 +94,7 @@ $create.step:
   out: ~files
 ```
 *Step 2*
-```
+```yaml
 $change.step:
   name: Change names
   in: $change.in
@@ -105,7 +105,7 @@ $change.step:
   out: ~newFiles
 ```
 *Step 3*
-```
+```yaml
 $combine.step:
   name: Combine files
   in: $combine.in
