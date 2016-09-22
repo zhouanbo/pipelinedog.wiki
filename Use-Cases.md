@@ -11,8 +11,7 @@ f3.txt
 ```yaml
 1-1:
   name: Create files
-  in: 
-    - $Default_List
+  in: $Default_List
   run: touch ~files
   ~files: {}
 ```
