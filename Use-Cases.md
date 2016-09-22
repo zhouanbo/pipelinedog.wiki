@@ -76,6 +76,7 @@ combine:
 ```
 
 - Modify each step to reflect the changed variables:
+
 *Step 1*
 ```
 $create.step:
