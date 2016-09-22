@@ -17,7 +17,11 @@ f3.txt
   ~files: {}
 ```
 
-##Example 2: Create three files, rename them, and merge them into one file.
+- Click "Export Pipeline" to save the pipeline command to local machine.
+
+- Run `bash pipeline.sh` to execute the pipeline.
+
+##Example 2: Create three files with content, rename them, and merge them into one file.
 
 - Remove Default List
 
