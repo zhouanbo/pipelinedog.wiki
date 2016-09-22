@@ -53,9 +53,13 @@ file content3
     line: -:0
 ```
 
+- Click "Export Pipeline" to save the pipeline command to local machine.
+
+- Run `bash pipeline.sh` to execute the pipeline.
+
 ##Example 2: Adjust Example 1 to follow the best practice.
 
-- Go to "Global Variables" and modify the content to be:
+- Go to "Global Variables" and modify the content:
 ```
 create:
   step: 1-1
@@ -109,3 +113,5 @@ $combine.step:
   ~allFiles:
     line: -:0
 ```
+
+- You should get the exact same command as in Example 1 when exporting the pipeline.
