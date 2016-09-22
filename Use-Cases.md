@@ -53,7 +53,7 @@ file content3
     line: -:0
 ```
 
-##Example 2: Adjust the step to follow the best practice.
+##Example 2: Adjust Example 1 to follow the best practice.
 
 - Go to "Global Variables" and modify the content to be:
 ```
