@@ -17,7 +17,17 @@ f3.txt
   ~files: {}
 ```
 
-- Click "Export Pipeline" to save the pipeline command to local machine.
+- Click "Export Pipeline" to save the pipeline command to your local machine. You get:
+```bash
+#!/bin/bash
+
+# Step ID: 1-1
+# Step Name: Create files
+# Command: 
+touch f1.txt
+touch f2.txt
+touch f3.txt
+```
 
 - Run `bash pipeline.sh` to execute the pipeline.
 
@@ -76,7 +86,7 @@ file content3
     line: -:0
 ```
 
-- Click "Export Pipeline" to save the pipeline command to local machine.
+- Click "Export Pipeline" to save the pipeline command to your local machine.
 
 - Run `bash pipeline.sh` to execute the pipeline.
 
