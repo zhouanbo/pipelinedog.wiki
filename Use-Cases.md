@@ -1,4 +1,23 @@
-##Example 1: Create three files, rename them, and merge them into one file.
+##Example 1: Create three files.
+
+- Modify "Default List":
+```
+f1.txt
+f2.txt
+f3.txt
+```
+
+- Modify "Default Step":
+```yaml
+1-1:
+  name: Create files
+  in: 
+    - $Default_List
+  run: touch ~files
+  ~files: {}
+```
+
+##Example 2: Create three files, rename them, and merge them into one file.
 
 - Remove Default List
 
@@ -57,7 +76,7 @@ file content3
 
 - Run `bash pipeline.sh` to execute the pipeline.
 
-##Example 2: Adjust Example 1 to follow the best practice.
+##Example 3: Adjust Example 1 to follow the best practice.
 
 - Go to "Global Variables" and modify the content:
 ```yaml
