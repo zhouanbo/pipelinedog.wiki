@@ -16,7 +16,7 @@ file content2
 file content3
 ```
 
-- Create Step:
+- Create Step 1:
 ```
 1-1:
   name: Create files
@@ -31,7 +31,7 @@ file content3
   out: ~files
 ```
 
-- Create Step:
+- Create Step 2:
 ```
 2-1:
   name: Change names
@@ -43,7 +43,7 @@ file content3
   out: ~newFiles
 ```
 
-- Create Step:
+- Create Step 3:
 ```
 3-1:
   name: Combine files
@@ -76,6 +76,7 @@ combine:
 ```
 
 - Modify each step to reflect the changed variables:
+*Step 1*
 ```
 $create.step:
   name: Create files
@@ -86,7 +87,9 @@ $create.step:
   ~files:
     file: 1
   out: ~files
-
+```
+*Step 2*
+```
 $change.step:
   name: Change names
   in: $change.in
@@ -95,7 +98,9 @@ $change.step:
   ~newFiles: 
     mods: $FILENAME_NOEXT_new.txt
   out: ~newFiles
-
+```
+*Step 3*
+```
 $combine.step:
   name: Combine files
   in: $combine.in
