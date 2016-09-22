@@ -44,9 +44,9 @@ f3.txt
 
 - Create List "file contents":
 ```
-file content1
-file content2
-file content3
+content1
+content2
+content3
 ```
 
 - Create Step 1:
