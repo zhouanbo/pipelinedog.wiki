@@ -147,3 +147,55 @@ $combine.step:
 ```
 
 - You should get the exact same command as in Example 1 when exporting the pipeline.
+
+##Example 4: Flow control: paralleled unzipping and gunzipping files with data integrity check.
+
+- Create List "zipped files":
+```
+zipfile1.txt.zip
+zipfile2.txt.zip
+zipfile3.txt.zip
+```
+
+- Create List "gzipped files":
+```
+gzfile1.txt.gz
+gzfile2.txt.gz
+gzfile3.txt.gz
+```
+
+*Step 1*
+```yaml
+1-1:
+  name: unzip
+  in: $zipped_files
+  run: unzip ~input
+  ~input: {}
+  ~output:
+    mods: $FILENAME_NOEXT
+  out: ~output
+```
+
+*Step 2*
+```yaml
+1-2:
+  name: gunzip
+  in: $gzipped_files
+  run: gunzip ~input
+  ~input: {}
+  ~output:
+    mods: $FILENAME_NOEXT
+  out: ~output
+```
+
+*Step 3*
+```yaml
+2-1:
+  name: unzip
+  in: 
+    - $1-1.out
+    - $1-2.out
+  run: md5sum ~input
+  ~input:
+    line: -:0
+```
