@@ -3,7 +3,7 @@ $bwa.step: {
   name: bwa_mem
   in: $input_reads
 
-  run: > 
+  run: >-
     bwa mem 
     -t $bwa.threads
     -k $bwa.min_seed_length
