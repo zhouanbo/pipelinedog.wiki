@@ -1,13 +1,13 @@
 ```
-1-1: {
+$bwa.step: {
   name: bwa_mem
   in: $input_reads
   run: > 
     bwa mem 
-    -t $bwa_mem.threads
-    -k $bwa_mem.min_seed_length
-    -I $bwa_mem.min_std_max_min
-    $bwa_mem.reference
+    -t $bwa.threads
+    -k $bwa.min_seed_length
+    -I $bwa.min_std_max_min
+    $bwa.reference
     ~reads > output.sam
    ~reads:
     line: -:0
